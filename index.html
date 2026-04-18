@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>SaPa OAuth</title>
+<script>
+    (function () {
+        if (!window.opener) {
+            document.body.innerText = 'Error: obriu des del servidor SaPa.';
+            return;
+        }
+        const p = new URLSearchParams(location.search);
+        window.opener.postMessage({
+            source: 'sapa-oauth',
+            code: p.get('code'),
+            state: p.get('state'),
+            error: p.get('error')
+        }, '*');
+        window.close();
+    })();
+</script>
